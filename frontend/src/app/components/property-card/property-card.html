@@ -1,0 +1,45 @@
+<div class="property-card">
+
+  <div class="card-image">
+    <img [src]="property.image || 'https://picsum.photos/seed/default/600/400'"
+     [alt]="property.title"
+     loading="lazy"
+     style="width:100%; height:100%; object-fit:cover;" />
+    <span class="badge" [class.badge-rent]="property.status === 'For Rent'">{{ property.status }}</span>
+    <span class="badge badge-type">{{ property.type }}</span>
+  </div>
+
+  <div class="card-body">
+    <div class="card-price">{{ formatPrice(property.price) }}</div>
+    <h3 class="card-title">{{ property.title }}</h3>
+    <p class="card-location">📍 {{ property.city }}</p>
+
+    <div class="card-features">
+      <span>🛏 {{ property.bedrooms }} Beds</span>
+      <span>🚿 {{ property.bathrooms }} Baths</span>
+      <span>📐 {{ property.area }} sqft</span>
+    </div>
+
+    <div class="booked-msg" *ngIf="booked">
+      ✅ Booked! Agent will contact you soon.
+    </div>
+
+    <button class="btn-book" (click)="toggleBookForm()" *ngIf="!booked">
+      {{ showBookForm ? 'Cancel' : '🏷️ Book / Buy' }}
+    </button>
+
+    <div class="booking-form" *ngIf="showBookForm && !booked">
+      <h4>Your Details</h4>
+      <input type="text"  [(ngModel)]="buyerName"  placeholder="Your Name *"      class="book-input" />
+      <input type="tel"   [(ngModel)]="buyerPhone" placeholder="Phone Number *"   class="book-input" />
+      <input type="email" [(ngModel)]="buyerEmail" placeholder="Email (optional)" class="book-input" />
+      <button class="btn-confirm" (click)="submitBooking()">Confirm Booking</button>
+    </div>
+
+    <div class="card-footer">
+      <span class="agent-name" *ngIf="property.agentName">🧑‍💼 {{ property.agentName }}</span>
+      <button class="btn-delete" (click)="deleteProperty()">🗑️</button>
+    </div>
+  </div>
+
+</div>

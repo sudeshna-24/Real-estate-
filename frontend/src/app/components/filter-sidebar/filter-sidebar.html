@@ -1,0 +1,14 @@
+<aside class="filter-sidebar">
+  <h3>🔧 Filter</h3>
+  <div class="filter-group">
+    <label>Property Type</label>
+    <select [(ngModel)]="selectedType" class="filter-select">
+      <option value="">All Types</option>
+      <option *ngFor="let t of types" [value]="t">{{ t }}</option>
+    </select>
+  </div>
+  <div class="filter-actions">
+    <button class="btn-apply" (click)="filter()">Apply</button>
+    <button class="btn-reset" (click)="reset()">Reset</button>
+  </div>
+</aside>

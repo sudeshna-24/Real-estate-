@@ -1,0 +1,133 @@
+<app-navbar></app-navbar>
+
+<!-- Hero -->
+<section class="hero">
+  <div class="hero-content">
+    <p class="hero-tagline">Your Trusted Property Platform</p>
+    <h1 class="hero-title">Find Your Perfect <span>Home</span></h1>
+    <p class="hero-subtitle">Browse listings by type — click Book/Buy on any card to enquire.</p>
+    <button class="btn-primary" (click)="openAddForm()">+ Add New Property</button>
+  </div>
+</section>
+
+<!-- Add Property Overlay -->
+<div class="add-form-overlay" *ngIf="showAddForm">
+  <div class="add-form-box">
+    <div class="add-form-header">
+      <h3>Add New Property</h3>
+      <button class="close-btn" (click)="showAddForm = false">✕</button>
+    </div>
+
+    <div class="alert alert-error" *ngIf="addError">{{ addError }}</div>
+
+    <div class="add-form-grid">
+      <div class="form-group">
+        <label>Title *</label>
+        <input type="text" [(ngModel)]="newProperty.title" placeholder="e.g. Modern 3BHK Apartment" />
+      </div>
+      <div class="form-group">
+        <label>Price ($) *</label>
+        <input type="number" [(ngModel)]="newProperty.price" placeholder="250000" />
+      </div>
+      <div class="form-group">
+        <label>Type *</label>
+        <select [(ngModel)]="newProperty.type">
+          <option *ngFor="let t of propertyTypes" [value]="t">{{ t }}</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label>Status</label>
+        <select [(ngModel)]="newProperty.status">
+          <option value="For Sale">For Sale</option>
+          <option value="For Rent">For Rent</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label>City</label>
+        <input type="text" [(ngModel)]="newProperty.city" placeholder="New York" />
+      </div>
+      <div class="form-group">
+        <label>Bedrooms</label>
+        <input type="number" [(ngModel)]="newProperty.bedrooms" placeholder="3" />
+      </div>
+      <div class="form-group">
+        <label>Bathrooms</label>
+        <input type="number" [(ngModel)]="newProperty.bathrooms" placeholder="2" />
+      </div>
+      <div class="form-group">
+        <label>Area (sqft)</label>
+        <input type="number" [(ngModel)]="newProperty.area" placeholder="1500" />
+      </div>
+      <div class="form-group">
+        <label>Agent Name</label>
+        <input type="text" [(ngModel)]="newProperty.agentName" placeholder="John Doe" />
+      </div>
+      <div class="form-group">
+        <label>Agent Phone</label>
+        <input type="text" [(ngModel)]="newProperty.agentPhone" placeholder="+1 555 0001" />
+      </div>
+      <div class="form-group full">
+        <label>Description</label>
+        <textarea [(ngModel)]="newProperty.description" rows="3" placeholder="Describe the property..."></textarea>
+      </div>
+      <div class="form-group full">
+        <label>Image URL</label>
+        <input type="url" [(ngModel)]="newProperty.image" placeholder="https://example.com/photo.jpg" />
+      </div>
+    </div>
+
+    <div class="add-form-footer">
+      <button class="btn-primary" (click)="submitAdd()" [disabled]="addLoading">
+        {{ addLoading ? 'Adding...' : 'Add Property' }}
+      </button>
+      <button class="btn-outline" (click)="showAddForm = false">Cancel</button>
+    </div>
+  </div>
+</div>
+
+<!-- Type Sections -->
+<ng-container *ngFor="let section of sections; let odd = odd">
+  <section class="type-section" [class.type-section-alt]="odd">
+    <div class="container">
+
+      <div class="type-section-header">
+        <div class="type-section-title">
+          <span class="type-section-icon">{{ section.icon }}</span>
+          <div>
+            <h2>{{ section.label }}s</h2>
+            <p>{{ section.properties.length }} listing(s) available</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="properties-grid" *ngIf="section.loading">
+        <div class="skeleton-card" *ngFor="let i of [1,2,3]"></div>
+      </div>
+
+      <div class="type-empty" *ngIf="!section.loading && section.properties.length === 0">
+        <span>{{ section.icon }}</span>
+        <p>No {{ section.label | lowercase }}s listed yet.</p>
+        <button class="btn-list-one" (click)="openAddForm()">+ Add one now</button>
+      </div>
+
+      <div class="properties-grid" *ngIf="!section.loading && section.properties.length > 0">
+        <app-property-card
+          *ngFor="let property of section.properties"
+          [property]="property"
+          (onDelete)="deleteProperty($event)"
+          (onBook)="onBooking($event)">
+        </app-property-card>
+      </div>
+
+    </div>
+  </section>
+</ng-container>
+
+<!-- Footer -->
+<footer class="footer">
+  <div class="footer-container">
+    <div><h2>🏠 PropVista</h2><p>Your trusted real estate platform.</p></div>
+    <div><p>📧 hello@propvista.com</p><p>📞 +1 (800) 123-4567</p></div>
+  </div>
+  <div class="footer-bottom"><p>&copy; {{ year }} PropVista</p></div>
+</footer>
